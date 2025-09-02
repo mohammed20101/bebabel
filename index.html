@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeBabel - Authentic Lebanese Cuisine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+        
+        :root {
+            --primary-maroon: #6d2c46;
+            --primary-gold: #c19a5b;
+            --primary-green: #1a3a32;
+            --primary-beige: #f5e9dd;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary-beige);
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .arabic-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm57-13c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm-9-21c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM60 91c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM35 41c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM12 60c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z' fill='%23c19a5b' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(26, 58, 50, 0.7), rgba(109, 44, 70, 0.7)), url('https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+        }
+        
+        .menu-item {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+            border-bottom: 2px solid var(--primary-gold);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 1s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 1s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--primary-gold);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .gold-border {
+            border: 2px solid var(--primary-gold);
+        }
+        
+        .gold-bg {
+            background-color: var(--primary-gold);
+        }
+        
+        .maroon-bg {
+            background-color: var(--primary-maroon);
+        }
+        
+        .green-bg {
+            background-color: var(--primary-green);
+        }
+        
+        .beige-bg {
+            background-color: var(--primary-beige);
+        }
+        
+        .text-gold {
+            color: var(--primary-gold);
+        }
+        
+        .text-maroon {
+            color: var(--primary-maroon);
+        }
+        
+        .text-green {
+            color: var(--primary-green);
+        }
+        
+        .text-beige {
+            color: var(--primary-beige);
+        }
+        
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-20px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+        }
+        
+        .testimonial-card {
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .reservation-form input, 
+        .reservation-form select, 
+        .reservation-form textarea {
+            background-color: rgba(245, 233, 221, 0.8);
+            border: 1px solid var(--primary-gold);
+        }
+        
+        .reservation-form input:focus, 
+        .reservation-form select:focus, 
+        .reservation-form textarea:focus {
+            outline: none;
+            border: 1px solid var(--primary-maroon);
+            box-shadow: 0 0 0 2px rgba(193, 154, 91, 0.3);
+        }
+    </style>
+</head>
+<body class="relative">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white bg-opacity-90 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-24 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-3xl font-bold heading-font text-green">
+                        <span class="text-gold">Be</span><span class="text-maroon">Babel</span>
+                    </a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-center space-x-8">
+                        <a href="#home" class="nav-link px-3 py-2 text-lg font-medium text-green hover:text-gold">Home</a>
+                        <a href="#about" class="nav-link px-3 py-2 text-lg font-medium text-green hover:text-gold">About</a>
+                        <a href="#menu" class="nav-link px-3 py-2 text-lg font-medium text-green hover:text-gold">Menu</a>
+                        <a href="#gallery" class="nav-link px-3 py-2 text-lg font-medium text-green hover:text-gold">Gallery</a>
+                        <a href="#contact" class="nav-link px-3 py-2 text-lg font-medium text-green hover:text-gold">Contact</a>
+                        <a href="#reservations" class="gold-bg text-white px-6 py-2 rounded-full font-medium hover:bg-opacity-90 transition">Reservations</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-green focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section flex items-center justify-center text-center text-white relative fade-in">
+        <div class="max-w-4xl px-6">
+            <h1 class="heading-font text-5xl md:text-7xl font-bold mb-6 slide-in-left">
+                <span class="text-gold">Authentic</span> Lebanese Cuisine
+            </h1>
+            <p class="text-xl md:text-2xl mb-10 slide-in-right">Experience the rich flavors and warm hospitality of Lebanon in the heart of the city</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#menu" class="gold-bg text-white px-8 py-3 rounded-full text-lg font-medium hover:bg-opacity-90 transition transform hover:scale-105">Our Menu</a>
+                <a href="#reservations" class="gold-border text-white px-8 py-3 rounded-full text-lg font-medium hover:bg-gold hover:bg-opacity-20 transition transform hover:scale-105">Book a Table</a>
+            </div>
+        </div>
+        <a href="#about" class="scroll-down">
+            <i class="fas fa-chevron-down"></i>
+        </a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 arabic-pattern">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2 relative">
+                    <div class="relative rounded-lg overflow-hidden shadow-xl">
+                        <img src="https://biyopos.com/wp-content/uploads/2024/11/famous_lebanese_chef_in_kitchen.png" 
+                             alt="Lebanese chef preparing food" 
+                             class="w-full h-auto rounded-lg">
+                        <div class="absolute -bottom-6 -right-6 bg-white p-2 rounded-lg shadow-lg">
+                            <div class="w-40 h-40 overflow-hidden rounded-lg">
+                                <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                                     alt="Lebanese mezze" 
+                                     class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="heading-font text-4xl font-bold text-green mb-6">
+                        <span class="text-gold">Our</span> Story
+                    </h2>
+                    <p class="text-lg mb-6 text-gray-700">
+                        Founded in 2010, BeBabel brings the authentic taste of Lebanon to your table. Our chef, born and raised in Beirut, combines traditional recipes passed down through generations with modern culinary techniques.
+                    </p>
+                    <p class="text-lg mb-8 text-gray-700">
+                        We source the finest ingredients, from the olive groves of Tyre to the spice markets of Tripoli, ensuring every dish tells a story of Lebanese heritage and passion.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center">
+                            <div class="gold-bg p-3 rounded-full mr-3">
+                                <i class="fas fa-utensils text-white"></i>
+                            </div>
+                            <span class="font-medium text-green">Authentic Recipes</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="gold-bg p-3 rounded-full mr-3">
+                                <i class="fas fa-leaf text-white"></i>
+                            </div>
+                            <span class="font-medium text-green">Fresh Ingredients</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="gold-bg p-3 rounded-full mr-3">
+                                <i class="fas fa-wine-glass-alt text-white"></i>
+                            </div>
+                            <span class="font-medium text-green">Fine Lebanese Wines</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialties Section -->
+    <section class="py-16 green-bg text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-4xl font-bold mb-4">
+                    <span class="text-gold">Our</span> Specialties
+                </h2>
+                <p class="text-xl max-w-3xl mx-auto">Discover the signature dishes that make BeBabel a culinary destination</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Specialty 1 -->
+                <div class="bg-white text-green p-8 rounded-lg shadow-lg transform transition hover:scale-105 hover:shadow-xl">
+                    <div class="gold-bg p-4 rounded-full w-20 h-20 flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-drumstick-bite text-white text-2xl"></i>
+                    </div>
+                    <h3 class="heading-font text-2xl font-bold mb-4 text-center">Mixed Grill Platter</h3>
+                    <p class="text-gray-700 mb-4 text-center">A generous selection of succulent lamb chops, chicken tawook, and kafta, grilled to perfection and served with garlic sauce.</p>
+                    <div class="text-center">
+                        <span class="text-gold font-bold text-lg">$32</span>
+                    </div>
+                </div>
+                
+                <!-- Specialty 2 -->
+                <div class="bg-white text-green p-8 rounded-lg shadow-lg transform transition hover:scale-105 hover:shadow-xl floating">
+                    <div class="gold-bg p-4 rounded-full w-20 h-20 flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-fish text-white text-2xl"></i>
+                    </div>
+                    <h3 class="heading-font text-2xl font-bold mb-4 text-center">Sayadieh</h3>
+                    <p class="text-gray-700 mb-4 text-center">Traditional Lebanese fish and rice dish with caramelized onions, toasted pine nuts, and a blend of Middle Eastern spices.</p>
+                    <div class="text-center">
+                        <span class="text-gold font-bold text-lg">$28</span>
+                    </div>
+                </div>
+                
+                <!-- Specialty 3 -->
+                <div class="bg-white text-green p-8 rounded-lg shadow-lg transform transition hover:scale-105 hover:shadow-xl">
+                    <div class="gold-bg p-4 rounded-full w-20 h-20 flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-mortar-pestle text-white text-2xl"></i>
+                    </div>
+                    <h3 class="heading-font text-2xl font-bold mb-4 text-center">Mouhamara</h3>
+                    <p class="text-gray-700 mb-4 text-center">A rich dip made from walnuts, roasted red peppers, pomegranate molasses, and breadcrumbs, served with fresh pita.</p>
+                    <div class="text-center">
+                        <span class="text-gold font-bold text-lg">$14</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 beige-bg">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-4xl font-bold text-green mb-4">
+                    <span class="text-gold">Our</span> Menu
+                </h2>
+                <p class="text-xl text-gray-700 max-w-3xl mx-auto">A culinary journey through Lebanon's most beloved dishes</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center mb-12">
+                <button class="menu-category-btn px-6 py-2 mx-2 mb-2 gold-border rounded-full font-medium text-green hover:gold-bg hover:text-white transition" data-category="mezza">Mezza</button>
+                <button class="menu-category-btn px-6 py-2 mx-2 mb-2 gold-border rounded-full font-medium text-green hover:gold-bg hover:text-white transition" data-category="mains">Main Courses</button>
+                <button class="menu-category-btn px-6 py-2 mx-2 mb-2 gold-border rounded-full font-medium text-green hover:gold-bg hover:text-white transition" data-category="desserts">Desserts</button>
+                <button class="menu-category-btn px-6 py-2 mx-2 mb-2 gold-border rounded-full font-medium text-green hover:gold-bg hover:text-white transition" data-category="drinks">Drinks</button>
+            </div>
+            
+            <!-- Mezza Menu -->
+            <div class="menu-category" id="mezza-menu">
+                <h3 class="heading-font text-2xl font-bold text-maroon mb-8 border-b pb-2">Mezza Selection</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Menu Item 1 -->
+                    <div class="menu-item p-6 bg-white rounded-lg shadow-md hover:shadow-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="heading-font text-xl font-bold text-green">Hummus Beiruti</h4>
+                                <p class="text-gray-600">Chickpea purée with tahini, lemon juice, garlic and topped with whole chickpeas</p>
+                            </div>
+                            <span class="text-gold font-bold">$12</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Item 2 -->
+                    <div class="menu-item p-6 bg-white rounded-lg shadow-md hover:shadow-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="heading-font text-xl font-bold text-green">Fattoush</h4>
+                                <p class="text-gray-600">Lebanese bread salad with mixed greens, radish, tomatoes, and sumac dressing</p>
+                            </div>
+                            <span class="text-gold font-bold">$14</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Item 3 -->
+                    <div class="menu-item p-6 bg-white rounded-lg shadow-md hover:shadow-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="heading-font text-xl font-bold text-green">Kibbeh Nayeh</h4>
+                                <p class="text-gray-600">Raw minced lamb mixed with fine bulgur and spices, served with fresh mint and olive oil</p>
+                            </div>
+                            <span class="text-gold font-bold">$18</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Item 4 -->
+                    <div class="menu-item p-6 bg-white rounded-lg shadow-md hover:shadow-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="heading-font text-xl font-bold text-green">Warak Enab</h4>
+                                <p class="text-gray-600">Grape leaves stuffed with rice, tomatoes, and herbs, cooked in olive oil and lemon juice</p>
+                            </div>
+                            <span class="text-gold font-bold">$16</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mains Menu (hidden by default) -->
+            <div class="menu-category hidden" id="mains-menu">
+                <h3 class="heading-font text-2xl font-bold text-maroon mb-8 border-b pb-2">Main Courses</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Menu Item 1 -->
+                    <div class="menu-item p-6 bg-white rounded-lg shadow-md hover:shadow-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="heading-font text-xl font-bold text-green">Shish Tawook</h4>
+                                <p class="text-gray-600">Marinated chicken skewers grilled to perfection, served with garlic sauce and pickles</p>
+                            </div>
+                            <span class="text-gold font-bold">$24</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Item 2 -->
+                    <div class="menu-item p-6 bg-white rounded-lg shadow-md hover:shadow-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="heading-font text-xl font-bold text-green">Moussaka</h4>
+                                <p class="text-gray-600">Layers of eggplant, chickpeas, tomatoes, and onions in a rich tomato sauce</p>
+                            </div>
+                            <span class="text-gold font-bold">$22</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Item 3 -->
+                    <div class="menu-item p-6 bg-white rounded-lg shadow-md hover:shadow-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="heading-font text-xl font-bold text-green">Kafta Bil Sanieh</h4>
+                                <p class="text-gray-600">Baked minced lamb with potatoes and tomatoes in a tahini sauce</p>
+                            </div>
+                            <span class="text-gold font-bold">$26</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Item 4 -->
+                    <div class="menu-item p-6 bg-white rounded-lg shadow-md hover:shadow-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="heading-font text-xl font-bold text-green">Fattet Makdous</h4>
+                                <p class="text-gray-600">Eggplant stuffed with walnuts in a yogurt and tahini sauce with crispy bread</p>
+                            </div>
+                            <span class="text-gold font-bold">$23</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Desserts Menu (hidden by default) -->
+            <div class="menu-category hidden" id="desserts-menu">
+                <h3 class="heading-font text-2xl font-bold text-maroon mb-8 border-b pb-2">Desserts</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Menu Item 1 -->
+                    <div class="menu-item p-6 bg-white rounded-lg shadow-md hover:shadow-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="heading-font text-xl font-bold text-green">Kunafa</h4>
+                                <p class="text-gray-600">Shredded phyllo pastry filled with cheese, soaked in syrup, and baked to golden perfection</p>
+                            </div>
+                            <span class="text-gold font-bold">$12</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Item 2 -->
+                    <div class="menu-item p-6 bg-white rounded-lg shadow-md hover:shadow-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="heading-font text-xl font-bold text-green">Muhalabia</h4>
+                                <p class="text-gray-600">Lebanese milk pudding flavored with rose water and topped with pistachios</p>
+                            </div>
+                            <span class="text-gold font-bold">$10</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Item 3 -->
+                    <div class="menu-item p-6 bg-white rounded-lg shadow-md hover:shadow-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="heading-font text-xl font-bold text-green">Maamoul</h4>
+                                <p class="text-gray-600">Date-filled semolina cookies dusted with powdered sugar</p>
+                            </div>
+                            <span class="text-gold font-bold">$8</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Item 4 -->
+                    <div class="menu-item p-6 bg-white rounded-lg shadow-md hover:shadow-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="heading-font text-xl font-bold text-green">Ashta Bil Qishta</h4>
+                                <p class="text-gray-600">Cream with clotted cream, rose syrup, and crushed pistachios</p>
+                            </div>
+                            <span class="text-gold font-bold">$11</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Drinks Menu (hidden by default) -->
+            <div class="menu-category hidden" id="drinks-menu">
+                <h3 class="heading-font text-2xl font-bold text-maroon mb-8 border-b pb-2">Drinks</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Menu Item 1 -->
+                    <div class="menu-item p-6 bg-white rounded-lg shadow-md hover:shadow-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="heading-font text-xl font-bold text-green">Arak</h4>
+                                <p class="text-gray-600">Traditional Lebanese anise-flavored spirit, served with water and ice</p>
+                            </div>
+                            <span class="text-gold font-bold">$15</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Item 2 -->
+                    <div class="menu-item p-6 bg-white rounded-lg shadow-md hover:shadow-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="heading-font text-xl font-bold text-green">Lebanese Wine</h4>
+                                <p class="text-gray-600">Selection of fine Lebanese wines (Château Musar, Ksara, etc.)</p>
+                            </div>
+                            <span class="text-gold font-bold">$12-$25</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Item 3 -->
+                    <div class="menu-item p-6 bg-white rounded-lg shadow-md hover:shadow-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="heading-font text-xl font-bold text-green">Jallab</h4>
+                                <p class="text-gray-600">Refreshing drink made from dates, grape molasses, and rose water</p>
+                            </div>
+                            <span class="text-gold font-bold">$7</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Item 4 -->
+                    <div class="menu-item p-6 bg-white rounded-lg shadow-md hover:shadow-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="heading-font text-xl font-bold text-green">Arabic Coffee</h4>
+                                <p class="text-gray-600">Traditional cardamom-flavored coffee served in small cups</p>
+                            </div>
+                            <span class="text-gold font-bold">$5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-4xl font-bold text-green mb-4">
+                    <span class="text-gold">Our</span> Gallery
+                </h2>
+                <p class="text-xl text-gray-700 max-w-3xl mx-auto">A visual feast of our culinary creations and restaurant ambiance</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item overflow-hidden rounded-lg shadow-lg relative group">
+                    <img src="https://lh3.googleusercontent.com/p/AF1QipPB6en92vEWp2icEETs4oKQ-1zQ9tncVcKwATd7=s1360-w1360-h1020-rw" 
+                         alt="Lebanese tabouleh" 
+                         class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <i class="fas fa-search-plus text-white text-3xl"></i>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item overflow-hidden rounded-lg shadow-lg relative group">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRp6VlxAIc_x9gVKsANI6z2NC1hoCQZUGY_Cg&s" 
+                         alt="Lebanese chef" 
+                         class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <i class="fas fa-search-plus text-white text-3xl"></i>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item overflow-hidden rounded-lg shadow-lg relative group">
+                    <img src="https://lh3.googleusercontent.com/gps-cs-s/AC9h4nqgwNOrgsxGgVejHrRzvFLUv11ooNN98Zz_Pp_mr31bwq5csv8Y9PIczJf6L3Xc_AusO11eM5t1N3x4GcsCtfF-Z0_telqs-jd7DfwH9VCzc5xFw9dhvZJ8HOCTy7RYI3vghtqr=s1360-w1360-h1020-rw" 
+                         alt="Restaurant interior" 
+                         class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <i class="fas fa-search-plus text-white text-3xl"></i>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item overflow-hidden rounded-lg shadow-lg relative group">
+                    <img src="https://lh3.googleusercontent.com/gps-cs-s/AC9h4nq7gKuggAY6OtYObg0UDwU6EFUwVlLlqimyb1TmcWQ6zT1bsQCXh6eEDQT_UbJgEBoDyiOf8G_0q8ZHu3oj9AMbsOxca182_F_lw5GPTnTh9kkQU_6lpgUI_MIjbElAPKgn_sH8Tw=s1360-w1360-h1020-rw" 
+                         alt="Grilled meats" 
+                         class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <i class="fas fa-search-plus text-white text-3xl"></i>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item overflow-hidden rounded-lg shadow-lg relative group">
+                    <img src="https://lh3.googleusercontent.com/p/AF1QipMzifoB3NR4pFI9QRBV7kHMgZITZLmhFux_D6tH=s1360-w1360-h1020-rw" 
+                         alt="Desserts" 
+                         class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <i class="fas fa-search-plus text-white text-3xl"></i>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 6 -->
+                <div class="gallery-item overflow-hidden rounded-lg shadow-lg relative group">
+                    <img src="https://lh3.googleusercontent.com/gps-cs-s/AC9h4nq-xkPGfdrBZqx_htMUGckTMgWjBxlOQO6sJLwmCdu_B_0wMKsd5jDalwemzAjEBS-Vkovv-FZLZrN_tUlBPUMuq1L2INiOsnuGqhi_3Y7fefcm08Nj6eIFuWJSIwW0Kjdh8g6sLmxJaYxm=s1360-w1360-h1020-rw" 
+                         alt="Dining area" 
+                         class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <i class="fas fa-search-plus text-white text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="gold-bg text-white px-8 py-3 rounded-full text-lg font-medium hover:bg-opacity-90 transition transform hover:scale-105">
+                    View Full Gallery
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 maroon-bg text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-4xl font-bold mb-4">
+                    <span class="text-gold">What Our</span> Guests Say
+                </h2>
+                <p class="text-xl max-w-3xl mx-auto">Hear from our delighted customers about their BeBabel experience</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card bg-white bg-opacity-10 p-8 rounded-lg backdrop-filter backdrop-blur-sm">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="heading-font text-xl font-bold">Sarah Johnson</h4>
+                            <div class="flex text-gold">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic">"The flavors at BeBabel transported me straight to Beirut. The hummus was the creamiest I've ever had, and the mixed grill platter was perfectly seasoned. The ambiance made it a perfect date night!"</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card bg-white bg-opacity-10 p-8 rounded-lg backdrop-filter backdrop-blur-sm">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="heading-font text-xl font-bold">Michael Chen</h4>
+                            <div class="flex text-gold">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic">"As someone who lived in Lebanon for two years, I can say this is the most authentic Lebanese food I've had outside of Beirut. The kibbeh nayeh brought back so many memories. The service was impeccable too."</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card bg-white bg-opacity-10 p-8 rounded-lg backdrop-filter backdrop-blur-sm">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Fatima Al-Mansour" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="heading-font text-xl font-bold">Fatima Al-Mansour</h4>
+                            <div class="flex text-gold">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic">"The attention to detail in every dish is remarkable. I especially loved the presentation of the mezze platter - it was almost too beautiful to eat! The Lebanese wine selection paired perfectly with our meal."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservations Section -->
+    <section id="reservations" class="py-20 beige-bg">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-4xl font-bold text-green mb-4">
+                    <span class="text-gold">Make a</span> Reservation
+                </h2>
+                <p class="text-xl text-gray-700 max-w-3xl mx-auto">Book your table to experience authentic Lebanese hospitality</p>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-xl overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-1/2 p-10 green-bg text-white">
+                        <h3 class="heading-font text-2xl font-bold mb-6">Contact Information</h3>
+                        <div class="mb-8">
+                            <div class="flex items-center mb-4">
+                                <div class="gold-bg p-3 rounded-full mr-4">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <p>123 Cedar Avenue, Downtown</p>
+                            </div>
+                            <div class="flex items-center mb-4">
+                                <div class="gold-bg p-3 rounded-full mr-4">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="gold-bg p-3 rounded-full mr-4">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <p>reservations@bebabel.com</p>
+                            </div>
+                        </div>
+                        
+                        <h3 class="heading-font text-2xl font-bold mb-6">Opening Hours</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span>Monday - Thursday</span>
+                                <span>11:00 AM - 10:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Friday - Saturday</span>
+                                <span>11:00 AM - 11:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Sunday</span>
+                                <span>12:00 PM - 9:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-1/2 p-10">
+                        <form class="reservation-form space-y-6">
+                            <div>
+                                <label for="name" class="block text-green font-medium mb-2">Full Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 rounded" required>
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-green font-medium mb-2">Email Address</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 rounded" required>
+                            </div>
+                            
+                            <div>
+                                <label for="phone" class="block text-green font-medium mb-2">Phone Number</label>
+                                <input type="tel" id="phone" class="w-full px-4 py-2 rounded" required>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label for="date" class="block text-green font-medium mb-2">Date</label>
+                                    <input type="date" id="date" class="w-full px-4 py-2 rounded" required>
+                                </div>
+                                
+                                <div>
+                                    <label for="time" class="block text-green font-medium mb-2">Time</label>
+                                    <input type="time" id="time" class="w-full px-4 py-2 rounded" required>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label for="guests" class="block text-green font-medium mb-2">Number of Guests</label>
+                                    <select id="guests" class="w-full px-4 py-2 rounded" required>
+                                        <option value="1">1 Person</option>
+                                        <option value="2">2 People</option>
+                                        <option value="3">3 People</option>
+                                        <option value="4">4 People</option>
+                                        <option value="5">5 People</option>
+                                        <option value="6">6 People</option>
+                                        <option value="7">7 People</option>
+                                        <option value="8">8+ People</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label for="occasion" class="block text-green font-medium mb-2">Occasion (Optional)</label>
+                                    <select id="occasion" class="w-full px-4 py-2 rounded">
+                                        <option value="">None</option>
+                                        <option value="birthday">Birthday</option>
+                                        <option value="anniversary">Anniversary</option>
+                                        <option value="business">Business Dinner</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="special-requests" class="block text-green font-medium mb-2">Special Requests (Optional)</label>
+                                <textarea id="special-requests" rows="3" class="w-full px-4 py-2 rounded"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="gold-bg text-white w-full py-3 rounded-full font-medium hover:bg-opacity-90 transition">
+                                Book Table
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-4xl font-bold text-green mb-4">
+                    <span class="text-gold">Contact</span> Us
+                </h2>
+                <p class="text-xl text-gray-700 max-w-3xl mx-auto">We'd love to hear from you - reach out with any questions or feedback</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="heading-font text-2xl font-bold text-maroon mb-6">Get In Touch</h3>
+                    <form class="space-y-6">
+                        <div>
+                            <label for="contact-name" class="block text-green font-medium mb-2">Name</label>
+                            <input type="text" id="contact-name" class="w-full px-4 py-2 rounded border border-gray-300 focus:border-gold focus:ring-1 focus:ring-gold">
+                        </div>
+                        
+                        <div>
+                            <label for="contact-email" class="block text-green font-medium mb-2">Email</label>
+                            <input type="email" id="contact-email" class="w-full px-4 py-2 rounded border border-gray-300 focus:border-gold focus:ring-1 focus:ring-gold">
+                        </div>
+                        
+                        <div>
+                            <label for="contact-subject" class="block text-green font-medium mb-2">Subject</label>
+                            <input type="text" id="contact-subject" class="w-full px-4 py-2 rounded border border-gray-300 focus:border-gold focus:ring-1 focus:ring-gold">
+                        </div>
+                        
+                        <div>
+                            <label for="contact-message" class="block text-green font-medium mb-2">Message</label>
+                            <textarea id="contact-message" rows="5" class="w-full px-4 py-2 rounded border border-gray-300 focus:border-gold focus:ring-1 focus:ring-gold"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="gold-bg text-white px-8 py-3 rounded-full font-medium hover:bg-opacity-90 transition">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+                
+                <div>
+                    <div class="rounded-lg overflow-hidden shadow-lg h-full">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.215256627466!2d-73.987844924136!3d40.74844097138958!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1689875833435!5m2!1sen!2sus" 
+                                width="100%" 
+                                height="100%" 
+                                style="min-height: 400px; border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="green-bg text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h3 class="heading-font text-2xl font-bold mb-6">
+                        <span class="text-gold">Be</span><span>Babel</span>
+                    </h3>
+                    <p class="mb-4">Bringing the authentic taste of Lebanon to your table since 2010.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-white hover:text-gold transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white hover:text-gold transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white hover:text-gold transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white hover:text-gold transition"><i class="fab fa-yelp"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="heading-font text-xl font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="hover:text-gold transition">Home</a></li>
+                        <li><a href="#about" class="hover:text-gold transition">About Us</a></li>
+                        <li><a href="#menu" class="hover:text-gold transition">Our Menu</a></li>
+                        <li><a href="#gallery" class="hover:text-gold transition">Gallery</a></li>
+                        <li><a href="#contact" class="hover:text-gold transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="heading-font text-xl font-bold mb-6">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-gold mr-3 mt-1"></i>
+                            <span>123 Cedar Avenue, Downtown</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-gold mr-3"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-gold mr-3"></i>
+                            <span>info@bebabel.com</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="heading-font text-xl font-bold mb-6">Newsletter</h4>
+                    <p class="mb-4">Subscribe to our newsletter for updates and special offers.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l text-gray-800 w-full">
+                        <button type="submit" class="gold-bg text-white px-4 rounded-r">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-white border-opacity-20 text-center">
+                <p>&copy; 2023 BeBabel Lebanese Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 gold-bg text-white p-3 rounded-full shadow-lg opacity-0 invisible transition-all duration-300">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 bg-black bg-opacity-90 z-50 flex items-center justify-center hidden">
+        <div class="relative max-w-6xl w-full p-4">
+            <button id="close-lightbox" class="absolute -top-12 right-0 text-white text-3xl hover:text-gold transition">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="lightbox-image" src="" alt="" class="w-full max-h-screen object-contain">
+        </div>
+    </div>
+
+    <script>
+        // Menu Category Toggle
+        document.querySelectorAll('.menu-category-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.menu-category-btn').forEach(btn => {
+                    btn.classList.remove('gold-bg', 'text-white');
+                    btn.classList.add('gold-border', 'text-green');
+                });
+                
+                // Add active class to clicked button
+                this.classList.remove('gold-border', 'text-green');
+                this.classList.add('gold-bg', 'text-white');
+                
+                // Hide all menu categories
+                document.querySelectorAll('.menu-category').forEach(category => {
+                    category.classList.add('hidden');
+                });
+                
+                // Show selected menu category
+                const categoryId = this.getAttribute('data-category') + '-menu';
+                document.getElementById(categoryId).classList.remove('hidden');
+            });
+        });
+
+        // Back to Top Button
+        const backToTopButton = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Gallery Lightbox
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightbox-image');
+        const closeLightbox = document.getElementById('close-lightbox');
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const imgSrc = this.querySelector('img').src;
+                lightboxImage.src = imgSrc;
+                lightbox.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        closeLightbox.addEventListener('click', function() {
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) {
+                lightbox.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle (placeholder - would need more implementation)
+        document.querySelector('.md\\:hidden button').addEventListener('click', function() {
+            alert('Mobile menu would open here in a full implementation');
+        });
+
+        // Form submission handlers (placeholder)
+        document.querySelector('.reservation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Reservation form would be submitted here in a full implementation');
+            this.reset();
+        });
+
+        document.querySelector('#contact form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Contact form would be submitted here in a full implementation');
+            this.reset();
+        });
+
+        // Animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.slide-in-left, .slide-in-right, .fade-in');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateX(0)';
+                }
+            });
+        }
+
+        // Run once on page load
+        animateOnScroll();
+        
+        // Then run on scroll
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html>
